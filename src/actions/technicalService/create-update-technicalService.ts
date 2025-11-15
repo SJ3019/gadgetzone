@@ -4,6 +4,7 @@ import { auth } from "@/auth.config";
 import { revalidatePath } from "next/cache";
 import z from "zod";
 import { prismaWithUserAndAudit } from "../../../prisma/middleware/audit";
+import { ServiceStatus } from "@prisma/client";
 
 const techServiceSchema = z.object({
   id: z.uuid().optional().nullable(),
@@ -37,7 +38,7 @@ export const createOrUpdateTechService = async (formTechService: FormTechService
         data: {
           customerName: techServiceParsed.customerName,
           description: techServiceParsed.description,
-          status: techServiceParsed.status as any, // ServiceStatus enum
+          status: techServiceParsed.status as ServiceStatus, // ServiceStatus enum
           serviceCost: techServiceParsed.serviceCost ?? 0,
         },
       });
@@ -55,7 +56,7 @@ export const createOrUpdateTechService = async (formTechService: FormTechService
       data: {
         customerName: techServiceParsed.customerName,
         description: techServiceParsed.description,
-        status: techServiceParsed.status as any, // Enum ServiceStatus
+        status: techServiceParsed.status as ServiceStatus, // Enum ServiceStatus
         serviceCost: techServiceParsed.serviceCost ?? 0,
         userId: session.user.id,
       },
@@ -67,7 +68,8 @@ export const createOrUpdateTechService = async (formTechService: FormTechService
       success: true,
       msg: "Servicio técnico registrado exitosamente",
     };
-  } catch (error: any) {
+  } catch (error) {
+    console.log(error)
     return {
       success: false,
       msg: "Error al registrar o actualizar el servicio técnico",

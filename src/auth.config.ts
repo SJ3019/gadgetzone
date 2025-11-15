@@ -2,7 +2,6 @@ import NextAuth, { type NextAuthConfig } from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import bcryptjs from "bcryptjs";
 import { z } from "zod";
-
 import prisma from "./lib/prisma";
 
 export const authConfig: NextAuthConfig = {
@@ -16,12 +15,14 @@ export const authConfig: NextAuthConfig = {
       if (user) {
         token.data = user;
       }
-
       return token;
     },
 
-    session({ session, token, user }) {
-      session.user = token.data as any;
+    session({ session, token }) {
+      if (token.data) {
+        // token.data es de tipo User sin password
+        session.user = token.data as unknown as typeof session.user;
+      }
       return session;
     },
   },
@@ -32,7 +33,7 @@ export const authConfig: NextAuthConfig = {
         const parsedCredentials = z
           .object({ email: z.email(), password: z.string().min(6) })
           .safeParse(credentials);
-        
+
         if (!parsedCredentials.success) return null;
 
         const { email, password } = parsedCredentials.data;
@@ -57,3 +58,4 @@ export const authConfig: NextAuthConfig = {
 };
 
 export const { signIn, signOut, auth, handlers } = NextAuth(authConfig);
+

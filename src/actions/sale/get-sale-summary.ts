@@ -11,7 +11,8 @@ export const getSalesSummary = async (period: Period) => {
     const now = new Date();
 
     // 🔹 Inicializamos filtro de fecha para Prisma
-    let dateFilter: { gte?: Date } = {};
+    // 🔹 Filtro de fecha (const porque no se reasigna)
+    const dateFilter: { gte?: Date } = {};
 
     // 🔹 Definimos el rango según el periodo
     switch (period) {

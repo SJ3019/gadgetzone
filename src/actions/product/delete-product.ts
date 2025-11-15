@@ -13,6 +13,7 @@ export const deleteProduct = async (id: string,state:boolean) => {
     revalidatePath("/app/(admin)/products");
     return { succes:true,msg: `Producto ${state? "Habilitado" : "Desahabilitado"} Exitosamente!!!` };
   } catch (error) {
+    console.log(error)
     return { succes:false,msg: "Error al desativar el producto." };
   }
 };

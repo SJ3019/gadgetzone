@@ -1,10 +1,22 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { BarChart3, TrendingUp, DollarSign, Wallet } from "lucide-react"
+import { useState } from "react";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { BarChart3, TrendingUp, DollarSign, Wallet } from "lucide-react";
 import {
   LineChart,
   Line,
@@ -18,7 +30,7 @@ import {
   ResponsiveContainer,
   Area,
   AreaChart,
-} from "recharts"
+} from "recharts";
 
 // Datos de ejemplo para ventas semanales
 const weeklyData = [
@@ -29,7 +41,7 @@ const weeklyData = [
   { name: "Vie", ventas: 6200, ganancias: 3500, productos: 38 },
   { name: "Sáb", ventas: 7800, ganancias: 4400, productos: 45 },
   { name: "Dom", ventas: 6900, ganancias: 3900, productos: 41 },
-]
+];
 
 // Datos de ejemplo para ventas mensuales
 const monthlyData = [
@@ -45,7 +57,7 @@ const monthlyData = [
   { name: "Oct", ventas: 90000, ganancias: 54000, productos: 580 },
   { name: "Nov", ventas: 110000, ganancias: 66000, productos: 720 },
   { name: "Dic", ventas: 125000, ganancias: 75000, productos: 820 },
-]
+];
 
 // Datos de ejemplo para ventas anuales
 const yearlyData = [
@@ -55,51 +67,62 @@ const yearlyData = [
   { name: "2022", ventas: 1180000, ganancias: 708000, productos: 7200 },
   { name: "2023", ventas: 1320000, ganancias: 792000, productos: 8100 },
   { name: "2024", ventas: 1487000, ganancias: 892200, productos: 9180 },
-]
+];
 
 export default function ReportsPage() {
-  const [period, setPeriod] = useState<"weekly" | "monthly" | "yearly">("monthly")
-  const [year, setYear] = useState("2024")
+  const [period, setPeriod] = useState<"weekly" | "monthly" | "yearly">(
+    "monthly"
+  );
+  const [year, setYear] = useState("2024");
 
   const getData = () => {
     switch (period) {
       case "weekly":
-        return weeklyData
+        return weeklyData;
       case "monthly":
-        return monthlyData
+        return monthlyData;
       case "yearly":
-        return yearlyData
+        return yearlyData;
       default:
-        return monthlyData
+        return monthlyData;
     }
-  }
+  };
 
   const getMetrics = () => {
-    const data = getData()
-    const totalVentas = data.reduce((sum, item) => sum + item.ventas, 0)
-    const totalGanancias = data.reduce((sum, item) => sum + item.ganancias, 0)
-    const totalProductos = data.reduce((sum, item) => sum + item.productos, 0)
-    const capital = totalVentas - (totalVentas - totalGanancias)
+    const data = getData();
+    const totalVentas = data.reduce((sum, item) => sum + item.ventas, 0);
+    const totalGanancias = data.reduce((sum, item) => sum + item.ganancias, 0);
+    const totalProductos = data.reduce((sum, item) => sum + item.productos, 0);
+    const capital = totalVentas - (totalVentas - totalGanancias);
 
     return {
       ventas: totalVentas,
       ganancias: totalGanancias,
       productos: totalProductos,
       capital: capital,
-    }
-  }
+    };
+  };
 
-  const metrics = getMetrics()
+  const metrics = getMetrics();
 
   return (
     <div className="flex-1 space-y-6 p-4 md:p-8 pt-6">
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div>
-          <h2 className="text-3xl font-bold tracking-tight">Reportes de Ventas</h2>
-          <p className="text-muted-foreground">Análisis detallado de ventas, ganancias y capital</p>
+          <h2 className="text-3xl font-bold tracking-tight">
+            Reportes de Ventas
+          </h2>
+          <p className="text-muted-foreground">
+            Análisis detallado de ventas, ganancias y capital
+          </p>
         </div>
         <div className="flex flex-col gap-2 sm:flex-row">
-          <Select value={period} onValueChange={(value: any) => setPeriod(value)}>
+          <Select
+            value={period}
+            onValueChange={(value: "weekly" | "monthly" | "yearly") =>
+              setPeriod(value)
+            }
+          >
             <SelectTrigger className="w-full sm:w-[180px]">
               <SelectValue placeholder="Seleccionar período" />
             </SelectTrigger>
@@ -128,26 +151,36 @@ export default function ReportsPage() {
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Ventas Totales</CardTitle>
+            <CardTitle className="text-sm font-medium">
+              Ventas Totales
+            </CardTitle>
             <DollarSign className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">${metrics.ventas.toLocaleString()}</div>
+            <div className="text-2xl font-bold">
+              ${metrics.ventas.toLocaleString()}
+            </div>
             <p className="text-xs text-muted-foreground">
-              <span className="text-green-600 font-medium">+12.5%</span> vs período anterior
+              <span className="text-green-600 font-medium">+12.5%</span> vs
+              período anterior
             </p>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Ganancias Netas</CardTitle>
+            <CardTitle className="text-sm font-medium">
+              Ganancias Netas
+            </CardTitle>
             <TrendingUp className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">${metrics.ganancias.toLocaleString()}</div>
+            <div className="text-2xl font-bold">
+              ${metrics.ganancias.toLocaleString()}
+            </div>
             <p className="text-xs text-muted-foreground">
-              <span className="text-green-600 font-medium">+8.2%</span> vs período anterior
+              <span className="text-green-600 font-medium">+8.2%</span> vs
+              período anterior
             </p>
           </CardContent>
         </Card>
@@ -158,22 +191,30 @@ export default function ReportsPage() {
             <Wallet className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">${metrics.capital.toLocaleString()}</div>
+            <div className="text-2xl font-bold">
+              ${metrics.capital.toLocaleString()}
+            </div>
             <p className="text-xs text-muted-foreground">
-              <span className="text-green-600 font-medium">+15.3%</span> vs período anterior
+              <span className="text-green-600 font-medium">+15.3%</span> vs
+              período anterior
             </p>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Productos Vendidos</CardTitle>
+            <CardTitle className="text-sm font-medium">
+              Productos Vendidos
+            </CardTitle>
             <BarChart3 className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{metrics.productos.toLocaleString()}</div>
+            <div className="text-2xl font-bold">
+              {metrics.productos.toLocaleString()}
+            </div>
             <p className="text-xs text-muted-foreground">
-              <span className="text-green-600 font-medium">+18.7%</span> vs período anterior
+              <span className="text-green-600 font-medium">+18.7%</span> vs
+              período anterior
             </p>
           </CardContent>
         </Card>
@@ -193,14 +234,24 @@ export default function ReportsPage() {
               <CardTitle>Evolución de Ventas</CardTitle>
               <CardDescription>
                 Ventas totales en el período{" "}
-                {period === "weekly" ? "semanal" : period === "monthly" ? "mensual" : "anual"}
+                {period === "weekly"
+                  ? "semanal"
+                  : period === "monthly"
+                  ? "mensual"
+                  : "anual"}
               </CardDescription>
             </CardHeader>
             <CardContent className="pt-2">
               <ResponsiveContainer width="100%" height={350}>
                 <AreaChart data={getData()}>
                   <defs>
-                    <linearGradient id="colorVentas" x1="0" y1="0" x2="0" y2="1">
+                    <linearGradient
+                      id="colorVentas"
+                      x1="0"
+                      y1="0"
+                      x2="0"
+                      y2="1"
+                    >
                       <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.8} />
                       <stop offset="95%" stopColor="#3b82f6" stopOpacity={0} />
                     </linearGradient>
@@ -209,7 +260,13 @@ export default function ReportsPage() {
                   <XAxis dataKey="name" />
                   <YAxis />
                   <Tooltip />
-                  <Area type="monotone" dataKey="ventas" stroke="#3b82f6" fillOpacity={1} fill="url(#colorVentas)" />
+                  <Area
+                    type="monotone"
+                    dataKey="ventas"
+                    stroke="#3b82f6"
+                    fillOpacity={1}
+                    fill="url(#colorVentas)"
+                  />
                 </AreaChart>
               </ResponsiveContainer>
             </CardContent>
@@ -222,7 +279,11 @@ export default function ReportsPage() {
               <CardTitle>Ganancias Netas</CardTitle>
               <CardDescription>
                 Ganancias netas en el período{" "}
-                {period === "weekly" ? "semanal" : period === "monthly" ? "mensual" : "anual"}
+                {period === "weekly"
+                  ? "semanal"
+                  : period === "monthly"
+                  ? "mensual"
+                  : "anual"}
               </CardDescription>
             </CardHeader>
             <CardContent className="pt-2">
@@ -233,7 +294,11 @@ export default function ReportsPage() {
                   <YAxis />
                   <Tooltip />
                   <Legend />
-                  <Bar dataKey="ganancias" fill="#10b981" radius={[8, 8, 0, 0]} />
+                  <Bar
+                    dataKey="ganancias"
+                    fill="#10b981"
+                    radius={[8, 8, 0, 0]}
+                  />
                 </BarChart>
               </ResponsiveContainer>
             </CardContent>
@@ -246,7 +311,11 @@ export default function ReportsPage() {
               <CardTitle>Comparación Ventas vs Ganancias</CardTitle>
               <CardDescription>
                 Análisis comparativo en el período{" "}
-                {period === "weekly" ? "semanal" : period === "monthly" ? "mensual" : "anual"}
+                {period === "weekly"
+                  ? "semanal"
+                  : period === "monthly"
+                  ? "mensual"
+                  : "anual"}
               </CardDescription>
             </CardHeader>
             <CardContent className="pt-2">
@@ -257,8 +326,18 @@ export default function ReportsPage() {
                   <YAxis />
                   <Tooltip />
                   <Legend />
-                  <Line type="monotone" dataKey="ventas" stroke="#3b82f6" strokeWidth={2} />
-                  <Line type="monotone" dataKey="ganancias" stroke="#10b981" strokeWidth={2} />
+                  <Line
+                    type="monotone"
+                    dataKey="ventas"
+                    stroke="#3b82f6"
+                    strokeWidth={2}
+                  />
+                  <Line
+                    type="monotone"
+                    dataKey="ganancias"
+                    stroke="#10b981"
+                    strokeWidth={2}
+                  />
                 </LineChart>
               </ResponsiveContainer>
             </CardContent>
@@ -286,16 +365,22 @@ export default function ReportsPage() {
               </thead>
               <tbody>
                 {getData().map((item, index) => {
-                  const margen = ((item.ganancias / item.ventas) * 100).toFixed(1)
+                  const margen = ((item.ganancias / item.ventas) * 100).toFixed(
+                    1
+                  );
                   return (
                     <tr key={index} className="border-b hover:bg-muted/50">
                       <td className="p-2">{item.name}</td>
-                      <td className="text-right p-2">${item.ventas.toLocaleString()}</td>
-                      <td className="text-right p-2">${item.ganancias.toLocaleString()}</td>
+                      <td className="text-right p-2">
+                        ${item.ventas.toLocaleString()}
+                      </td>
+                      <td className="text-right p-2">
+                        ${item.ganancias.toLocaleString()}
+                      </td>
                       <td className="text-right p-2">{item.productos}</td>
                       <td className="text-right p-2">{margen}%</td>
                     </tr>
-                  )
+                  );
                 })}
               </tbody>
             </table>
@@ -303,5 +388,5 @@ export default function ReportsPage() {
         </CardContent>
       </Card>
     </div>
-  )
+  );
 }

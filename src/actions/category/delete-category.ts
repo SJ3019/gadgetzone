@@ -12,6 +12,7 @@ export const deleteCategory = async (id: string,state:boolean) => {
     revalidatePath("/app/(admin)/categoryProducts");
     return { succes:true,msg: `Categpria ${state? "Habilitada" : "Desahabilitada"} Exitosamente!!!` };
   } catch (error) {
+    console.log(error)
     return { succes:false,msg: "Error al desativar el categoria." };
   }
 };

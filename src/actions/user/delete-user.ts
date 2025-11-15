@@ -13,6 +13,7 @@ export const deleteUser = async (id: string,state:boolean) => {
     revalidatePath("/app/(admin)/users");
     return { succes:true,msg: `Usuario ${state? "Habilitado" : "Desahabilitado"} Exitosamente!!!` };
   } catch (error) {
+    console.log(error)
     return { succes:false,msg: "Error al desativar el usuario." };
   }
 };

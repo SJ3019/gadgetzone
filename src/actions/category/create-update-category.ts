@@ -57,6 +57,7 @@ export const createOrUpdateCategory = async (formCategory: FormCategory) => {
       msg: "Categoria registrada exitosamente",
     };
   } catch (error) {
+    console.log(error)
     return {
       success: false,
       msg: "Error al crear el categoria",

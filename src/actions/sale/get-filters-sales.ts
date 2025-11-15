@@ -3,6 +3,7 @@
 import prisma from "@/lib/prisma";
 import { startOfDay, subDays, startOfMonth } from "date-fns";
 import { PaginatedSales, SaleForTable, SaleItem } from "@/interface";
+import { Prisma } from "@prisma/client";
 
 interface FilterParams {
   query: string;
@@ -17,7 +18,7 @@ export const getFilteredSalesHistory = async ({
   page,
   limit,
 }: FilterParams): Promise<PaginatedSales> => {
-  const whereClause: any = { state: true };
+  const whereClause: Prisma.SaleWhereInput = { state: true };
   const now = new Date();
 
   // 🔹 Filtro por periodo

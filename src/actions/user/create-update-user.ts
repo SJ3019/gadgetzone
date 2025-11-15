@@ -81,13 +81,11 @@ export const createOrUpdateUser = async (formUser: FormUser) => {
       success: true,
       msg: "Usuario registrado exitosamente",
     };
-
   } catch (error) {
-
+    console.log(error);
     return {
       success: false,
       msg: "Error al crear el usuario",
     };
-
   }
 };

@@ -21,7 +21,7 @@ export default async function HistorySale({ searchParams }: Props) {
     period || "all"
   );
 
-  const { sales, totalItems, totalPages, currentPage } =
+  const { sales, totalItems, totalPages } =
     await getFilteredSalesHistory({
       query: query || "",
       period: period || "all",
